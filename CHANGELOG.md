@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.1 (2026-11-29)
+
+- Two sessions of the same day never share their minute. A session noted in the same minute as another used to take
+  its place in the course; now it takes the nearest free minute, so both are kept.
+- On a slow connection the player says it is loading the figure, instead of showing an empty scene, and each new
+  exercise says which one it is from the start.
+
 ## 0.2.0 (2026-11-25)
 
 After the review of the Moodle Marketplace (issues #1, #2 and #3):

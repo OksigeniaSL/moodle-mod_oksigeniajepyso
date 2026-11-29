@@ -6,9 +6,9 @@
 // nothing the person hears is sent anywhere). Without either the routine goes on with its tones. On by default; the
 // person can turn it off, and the choice stays on that phone. In English, the same two brand voices speak English
 // (voz/mira-en, voz/altair-en), and the phone's own voice is an English one.
-import { almacen } from './datos.js?v=f723b7bb65';
-import { idioma, t } from './idioma.js?v=f723b7bb65';
-import { RAIZ } from './raiz.js?v=f723b7bb65';
+import { almacen } from './datos.js?v=733b129169';
+import { idioma, t } from './idioma.js?v=733b129169';
+import { RAIZ } from './raiz.js?v=733b129169';
 
 let voz = null;
 let buscada = false;
