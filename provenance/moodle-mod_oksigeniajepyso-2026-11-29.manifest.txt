@@ -1,0 +1,20 @@
+Provenance seal (OpenTimestamps)
+================================
+
+Repository:   OksigeniaSL/moodle-mod_oksigeniajepyso
+Holder:       Oksigenia SL
+Commit:       19efacabfb65b5af28bb5c4ad901896cfb3d65cc
+Tree:         56c280989ec272234d4b8fb1cd4c0d4a7c8ea637
+Commit date:  2026-11-29T23:09:03+00:00
+Sealed (UTC): 2026-11-29T23:24:52Z
+Signed tag:   provenance-2026-11-29
+
+This file pins the state of the repository. Its .ots proof anchors it in the
+Bitcoin blockchain through OpenTimestamps: the content existed no later than
+the time of that block. The tree hash identifies the content alone, so a later
+copy with the same files has the same tree. The signed tag adds who sealed it.
+
+Verify:
+  git rev-parse 19efacabfb65b5af28bb5c4ad901896cfb3d65cc^{tree}
+  ots verify moodle-mod_oksigeniajepyso-2026-11-29.manifest.txt.ots
+  git -c gpg.ssh.allowedSignersFile=provenance/allowed_signers verify-tag provenance-2026-11-29
