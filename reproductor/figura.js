@@ -1,10 +1,10 @@
 // The 3D figure: one body, one clip per exercise, played at the tempo the professional set.
 // The clip covers one repetition (rest, up, hold, down, rest) and comes with a sheet that says when each phase
 // starts and ends inside the clip; the player stretches or shrinks each phase to the prescribed seconds.
-import * as THREE from './libs/three/three.module.js?v=733b129169';
-import { GLTFLoader } from './libs/three/addons/loaders/GLTFLoader.js?v=733b129169';
-import { OrbitControls } from './libs/three/addons/controls/OrbitControls.js?v=733b129169';
-import { prepararMusculos, carpetaTexturas } from './modelos/musculos.js?v=733b129169';
+import * as THREE from './libs/three/three.module.js?v=1b5a8f9b24';
+import { GLTFLoader } from './libs/three/addons/loaders/GLTFLoader.js?v=1b5a8f9b24';
+import { OrbitControls } from './libs/three/addons/controls/OrbitControls.js?v=1b5a8f9b24';
+import { prepararMusculos, carpetaTexturas } from './modelos/musculos.js?v=1b5a8f9b24';
 
 const FASES = ['subir', 'mantener', 'bajar', 'reposo'];
 const REPOSO_S = 1;

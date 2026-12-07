@@ -9,7 +9,7 @@
 // (the exercises, programmes and phases: tools/idiomas/extraer.mjs lists them and checks that none is missing). They
 // load only in English, so a phone in Spanish downloads nothing more. A text with no translation shows in Spanish;
 // tests/idioma.mjs walks the app in English looking for any.
-import { almacen, decodificar } from './datos.js?v=733b129169';
+import { almacen, decodificar } from './datos.js?v=1b5a8f9b24';
 
 export const IDIOMAS = { es: 'Español', en: 'English' };
 
@@ -71,7 +71,7 @@ export async function cargarIdioma() {
   actual = ''; // a module that asked while loading asks again, with the routine's language now known
   document.documentElement.lang = idioma();
   if (idioma() === 'es') return;
-  const [pantallas, ejercicios] = await Promise.all([import('./idiomas/en.js?v=733b129169'), import('./idiomas/en-ejercicios.js?v=733b129169')]);
+  const [pantallas, ejercicios] = await Promise.all([import('./idiomas/en.js?v=1b5a8f9b24'), import('./idiomas/en-ejercicios.js?v=1b5a8f9b24')]);
   textos = { ...ejercicios.default, ...pantallas.default };
 }
 

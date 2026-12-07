@@ -65,7 +65,7 @@ pudo hacerlo, y una nota.
 
 ### 3. Cada sesión llega al curso
 
-Cada sesión se guarda en Moodle en cuanto termina; sin conexión espera en el teléfono y se manda en cuanto la hay. El
+Cada sesión se guarda en Moodle en cuanto termina; sin conexión espera en el teléfono y se envía en cuanto la hay. El
 docente ve quién ha hecho qué y lo que hay que mirar: días por encima de la molestia aceptable, ejercicios que costaron
 o no se pudieron hacer, notas. La ficha de cada estudiante enseña la molestia semana a semana frente a la aceptable, y
 cada serie hecha frente a la pedida.

@@ -12,6 +12,11 @@
 - On the builder, the button goes in its top bar, and the sheet takes the builder's light or dark.
 - The privacy provider declares, exports and deletes the suggestions, the notes and the questions of each person, and
   what can be passed to Oksigenia, never with the name or the email of the person.
+- The player and the builder, in Spanish, say «enviar» where they said «mandar», and the step that names who sends
+  the routine reads «Quién la envía». Their labels in sentence case, and their data apart by commas and colons
+  instead of middle dots (“2 series, 10 repetitions”); Oksigenia's line at the foot reads «Jepyso, un producto de
+  Oksigenia».
+- Oksigenia's accessibility panel 0.13.0, whose styles need nothing from the page's content policy.
 
 ## 0.2.1 (2026-11-29)
 
