@@ -163,8 +163,10 @@ final class suggestions_test extends \advanced_testcase {
         );
         $result = \core_external\external_api::clean_returnvalue(proposal_send::execute_returns(), $result);
         $record = $DB->get_record(proposals::TABLE, ['id' => $result['id']], '*', MUST_EXIST);
+        // The release it was proposed in: the one this copy of the plugin declares.
+        $release = \core_plugin_manager::instance()->get_plugin_info(self::C)->release;
         $this->assertSame(
-            [(int) $student->id, self::C, 'issue', 'new', '0.2.2'],
+            [(int) $student->id, self::C, 'issue', 'new', $release],
             [(int) $record->userid, $record->component, $record->kind, $record->status, $record->toolrelease]
         );
         $this->assertSame('activity.start', json_decode($record->anchors, true)[0]['name']);

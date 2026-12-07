@@ -314,6 +314,6 @@ class report_data {
      * @return string
      */
     private static function over(string $text, bool $over): string {
-        return $over ? $text . ' · ' . get_string('abovelimit', self::COMPONENT) : $text;
+        return $over ? $text . ', ' . get_string('abovelimit', self::COMPONENT) : $text;
     }
 }

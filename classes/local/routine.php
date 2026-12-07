@@ -418,7 +418,7 @@ class routine {
         if ($unit === 'reps') {
             $parts[] = self::tempo_text($exercise['t']);
         }
-        return implode(' · ', $parts);
+        return implode('; ', $parts);
     }
 
     /**

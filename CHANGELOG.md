@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.3 (2026-12-07)
+
+- The pages of the activity part their data with commas, and with semicolons where one of them already has commas
+  (“2 sets of 8; out 2 s, hold 1 s, back 2 s”), instead of middle dots: the size of the routine, the dosage, the side
+  and the band of each exercise, the time of a day and the discomfort above the acceptable one.
+
 ## 0.2.2 (2026-12-07)
 
 - “Suggestions”, the common piece of the Oksigenia plugins, on the page of the activity, the follow-up, the file of each

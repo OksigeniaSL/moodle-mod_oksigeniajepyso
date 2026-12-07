@@ -182,9 +182,9 @@ final class routine_test extends \advanced_testcase {
         $this->assertCount(4, $described['exercises']);
         [$silla, $hombro, $caminar, $plancha] = $described['exercises'];
         $this->assertSame('Levantarse de la silla', $silla['name']);
-        $this->assertSame('2 sets of 8 · out 2 s, hold 1 s, back 2 s', $silla['dosage']);
+        $this->assertSame('2 sets of 8; out 2 s, hold 1 s, back 2 s', $silla['dosage']);
         $this->assertSame('', $silla['side']);
-        $this->assertSame('1 set of 6 · out 3 s, back 3 s', $hombro['dosage']);
+        $this->assertSame('1 set of 6; out 3 s, back 3 s', $hombro['dosage']);
         $this->assertSame('Left side', $hombro['side']);
         $this->assertTrue($hombro['mirrored']);
         $this->assertSame('Green band', $hombro['band']);
@@ -211,7 +211,7 @@ final class routine_test extends \advanced_testcase {
         // The plank is not in this site, so it does not count.
         $this->assertSame(2 * 48 + 45 + 42 + 300, routine::seconds($routine));
         $described = routine::describe($routine);
-        $this->assertSame('3 exercises · about 8 minutes', $described['size']);
+        $this->assertSame('3 exercises, about 8 minutes', $described['size']);
         [$silla, $hombro, $caminar] = $described['exercises'];
         $this->assertSame('2 sets of 8', $silla['load']);
         $this->assertSame('out 2 s, hold 1 s, back 2 s', $silla['tempo']);
@@ -231,8 +231,8 @@ final class routine_test extends \advanced_testcase {
             ['i' => 'hombro', 's' => 2, 'r' => 6, 't' => [2, 1, 2], 'l' => 'ambos'],
         ]]));
         $this->assertSame(2 * (2 * 36 + 30), routine::seconds($both));
-        $this->assertSame('1 exercise · about 3 minutes', routine::size(1, 204));
-        $this->assertSame('1 exercise · one minute', routine::size(1, 20));
+        $this->assertSame('1 exercise, about 3 minutes', routine::size(1, 204));
+        $this->assertSame('1 exercise, one minute', routine::size(1, 20));
 
         // A circuit: every exercise once in each round, with its own rests.
         $circuit = routine::parse(self::plain(['k' => 3, 'kd' => 90, 'd' => 15, 'e' => [
@@ -245,7 +245,7 @@ final class routine_test extends \advanced_testcase {
         $this->assertSame(3 * (48 + 2 * 36 + 2 * 15) + 2 * 90, routine::seconds($circuit));
         $described = routine::describe($circuit);
         $this->assertSame('8 in each round', $described['exercises'][0]['load']);
-        $this->assertSame('8 in each round · out 2 s, hold 1 s, back 2 s', $described['exercises'][0]['dosage']);
+        $this->assertSame('8 in each round; out 2 s, hold 1 s, back 2 s', $described['exercises'][0]['dosage']);
         $this->assertSame([
             ['factlabel' => 'Rounds of the circuit', 'factfigure' => '3'],
             ['factlabel' => 'Rest between exercises', 'factfigure' => '15 s'],

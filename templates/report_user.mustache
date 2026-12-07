@@ -83,8 +83,8 @@
                         ],
                         "askedeach": "de 10 en cada serie",
                         "inroutine": true,
-                        "prescribed": "Pauta: 3 series de 10 · ida 2 s, mantén 2 s, vuelta 2 s",
-                        "discomfort": "Molestia: 6 de 10 · por encima de la aceptable",
+                        "prescribed": "Pauta: 3 series de 10; ida 2 s, mantén 2 s, vuelta 2 s",
+                        "discomfort": "Molestia: 6 de 10, por encima de la aceptable",
                         "discomfortover": true,
                         "hard": true,
                         "couldnot": false,
@@ -162,14 +162,14 @@
         {{#hasdays}}
         {{#days}}
         <article class="mod-oksigeniajepyso-day{{#flagged}} is-flagged{{/flagged}}">
-            <h5 class="mod-oksigeniajepyso-day-title">{{title}}{{#time}} <span class="mod-oksigeniajepyso-figure">· {{time}}</span>{{/time}}</h5>
+            <h5 class="mod-oksigeniajepyso-day-title">{{title}}{{#time}}, <span class="mod-oksigeniajepyso-figure">{{time}}</span>{{/time}}</h5>
             {{#hasdaytags}}
             <p class="mod-oksigeniajepyso-tags">{{#flagged}}<span class="mod-oksigeniajepyso-tag is-strong">{{#str}}flagged, mod_oksigeniajepyso{{/str}}</span> {{/flagged}}{{#withoutapp}}<span class="mod-oksigeniajepyso-tag">{{#str}}withoutapp, mod_oksigeniajepyso{{/str}}</span> {{/withoutapp}}{{#corrected}}<span class="mod-oksigeniajepyso-tag">{{#str}}corrected, mod_oksigeniajepyso{{/str}}</span>{{/corrected}}</p>
             {{/hasdaytags}}
             <ul class="mod-oksigeniajepyso-done">
                 {{#exercises}}
                 <li>
-                    <p class="mod-oksigeniajepyso-done-name"><strong>{{name}}</strong>{{#side}} · {{side}}{{/side}}</p>
+                    <p class="mod-oksigeniajepyso-done-name"><strong>{{name}}</strong>{{#side}}, {{side}}{{/side}}</p>
                     {{#hassets}}
                     <p class="mod-oksigeniajepyso-sets" data-oks-anchor="student.sets">
                         <span class="sr-only visually-hidden">{{done}}</span>
