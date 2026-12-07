@@ -5,10 +5,10 @@
 // each one is sent when it is saved, through Moodle's own service for external functions, and what could not be sent
 // (no connection, an expired login) goes the next time. The history comes from the course too, so it is the same on
 // every device. The teacher builds the routine for the form of the activity, and tries it without saving.
-import { almacen, codificar, decodificar, ORDEN } from './datos.js?v=1b5a8f9b24';
-import { limpiarDia, limpiarRutina } from './entrada.js?v=1b5a8f9b24';
-import { t } from './idioma.js?v=1b5a8f9b24';
-import { PROGRAMAS } from './programas.js?v=1b5a8f9b24';
+import { almacen, codificar, decodificar, ORDEN } from './datos.js?v=be28442997';
+import { limpiarDia, limpiarRutina } from './entrada.js?v=be28442997';
+import { t } from './idioma.js?v=be28442997';
+import { PROGRAMAS } from './programas.js?v=be28442997';
 
 // The pieces of app.js used here: it hands them over as it starts, so neither module imports the other.
 let app, ICONO, esc, rutinaAlBorrador, cargarManifiesto;

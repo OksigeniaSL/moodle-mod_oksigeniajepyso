@@ -2,7 +2,7 @@
 // Texts are written for any Spanish speaker (tú, no regional words), from open home-exercise guides (AAOS, NHS).
 // They stay in Spanish here, as data: the screens show each one through t() (idioma.js), so a routine reads the same
 // on a phone in any language.
-import { idioma, t, tn } from './idioma.js?v=1b5a8f9b24';
+import { idioma, t, tn } from './idioma.js?v=be28442997';
 
 // Every exercise: the starting position, the steps, where it is felt (only when an open guide says so), the most
 // common mistake, an easier way when the guide gives one, and the open guides it comes from (docs/guias-tanda-1.md
@@ -2080,7 +2080,7 @@ async function descomprimir(bytes) {
       // Without deflate-raw: the decoder of our own below.
     }
   }
-  const { inflar } = await import('./inflar.js?v=1b5a8f9b24');
+  const { inflar } = await import('./inflar.js?v=be28442997');
   return new TextDecoder().decode(inflar(bytes));
 }
 

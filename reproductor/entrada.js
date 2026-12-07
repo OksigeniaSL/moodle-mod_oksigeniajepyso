@@ -1,7 +1,7 @@
 // What comes from outside this page is cleaned here before anything uses it: a routine or a summary from a link, a copy
 // file, the professional's cloud and even this browser's own storage. Only the known fields pass, with their type and
 // range, so a forged link can neither paint markup nor leave a file that no longer opens.
-import { EJERCICIOS, BANDAS, TOPE_MOLESTIA, diaLocal, topeReps, DESCANSOS_CIRCUITO, ENTRE_VUELTAS, VUELTAS } from './datos.js?v=1b5a8f9b24';
+import { EJERCICIOS, BANDAS, TOPE_MOLESTIA, diaLocal, topeReps, DESCANSOS_CIRCUITO, ENTRE_VUELTAS, VUELTAS } from './datos.js?v=be28442997';
 
 // Limits for what comes in a link, from anyone. What the professional keeps (files, copies, the cloud) is checked for
 // type but never cut, and fields a newer version adds are kept as they are.

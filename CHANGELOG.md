@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.4 (2026-12-07)
+
+- The figure keeps the tempo the teacher set on any device that draws one frame a second; it used to slow down below
+  four. A page that comes back from the background still moves on by one second at most.
+
 ## 0.2.3 (2026-12-07)
 
 - The pages of the activity part their data with commas, and with semicolons where one of them already has commas

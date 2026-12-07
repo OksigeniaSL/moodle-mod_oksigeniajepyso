@@ -1,10 +1,10 @@
 // The 3D figure: one body, one clip per exercise, played at the tempo the professional set.
 // The clip covers one repetition (rest, up, hold, down, rest) and comes with a sheet that says when each phase
 // starts and ends inside the clip; the player stretches or shrinks each phase to the prescribed seconds.
-import * as THREE from './libs/three/three.module.js?v=1b5a8f9b24';
-import { GLTFLoader } from './libs/three/addons/loaders/GLTFLoader.js?v=1b5a8f9b24';
-import { OrbitControls } from './libs/three/addons/controls/OrbitControls.js?v=1b5a8f9b24';
-import { prepararMusculos, carpetaTexturas } from './modelos/musculos.js?v=1b5a8f9b24';
+import * as THREE from './libs/three/three.module.js?v=be28442997';
+import { GLTFLoader } from './libs/three/addons/loaders/GLTFLoader.js?v=be28442997';
+import { OrbitControls } from './libs/three/addons/controls/OrbitControls.js?v=be28442997';
+import { prepararMusculos, carpetaTexturas } from './modelos/musculos.js?v=be28442997';
 
 const FASES = ['subir', 'mantener', 'bajar', 'reposo'];
 const REPOSO_S = 1;
@@ -378,9 +378,10 @@ export class Figura {
   }
 
   cuadro() {
-    // The figure keeps the professional's pace on a slow phone too (down to 4 frames a second); only a longer gap, such
-    // as the page coming back from the background, is cut so it does not jump.
-    const dt = Math.min(this.reloj.getDelta(), 0.25);
+    // The figure keeps the professional's pace on a slow phone too, down to one frame a second: the tempo matters more
+    // than a smooth movement. Only a longer gap, such as the page coming back from the background, is cut so it does
+    // not jump. (With a cut of a quarter of a second, a set of four seconds took minutes in a software renderer.)
+    const dt = Math.min(this.reloj.getDelta(), 1);
     if (this.enMarcha && this.accion) {
       this.t += dt;
       const c = this.ciclo();

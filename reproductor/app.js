@@ -5,19 +5,19 @@ import {
   EJERCICIOS, ORDEN, ZONAS, MUSCULOS, buscarEjercicios, LADOS, TOPE_MOLESTIA, pasaDelTope, diaLocal, diaAnterior,
   decodificar, duracionRutina, minutos, almacen, VUELTAS, DESCANSOS_CIRCUITO, ENTRE_VUELTAS, BANDAS, conBanda, bandaDe, unidad, porPasos, porMinutos, topeReps,
   tituloUnidad, palabraUnidad, cuentaUnidad, deTotalUnidad, fraseUnidad,
-} from './datos.js?v=1b5a8f9b24';
-import { t, tn, idioma, otroIdioma, ponerIdioma, IDIOMAS, locale, cargarIdioma } from './idioma.js?v=1b5a8f9b24';
-import { limpiarRutina, limpiarPlantilla, limpiarPlantillas } from './entrada.js?v=1b5a8f9b24';
-import { hayVoz, vozActiva, ponerVoz, decir, callar, numero, modoVoz, quienHabla, ponerQuien, rutasDeVoz, FRASES_GENERALES } from './voz.js?v=1b5a8f9b24';
-import { MAPA, PUNTOS } from './mapa.js?v=1b5a8f9b24';
-import { PROGRAMAS } from './programas.js?v=1b5a8f9b24';
-import { medida, dibujar, actualizar } from './goniometro.js?v=1b5a8f9b24';
+} from './datos.js?v=be28442997';
+import { t, tn, idioma, otroIdioma, ponerIdioma, IDIOMAS, locale, cargarIdioma } from './idioma.js?v=be28442997';
+import { limpiarRutina, limpiarPlantilla, limpiarPlantillas } from './entrada.js?v=be28442997';
+import { hayVoz, vozActiva, ponerVoz, decir, callar, numero, modoVoz, quienHabla, ponerQuien, rutasDeVoz, FRASES_GENERALES } from './voz.js?v=be28442997';
+import { MAPA, PUNTOS } from './mapa.js?v=be28442997';
+import { PROGRAMAS } from './programas.js?v=be28442997';
+import { medida, dibujar, actualizar } from './goniometro.js?v=be28442997';
 import {
   preparar, PESTANAS, INSTALABLE, firma, ayuda, avisoPestana, etapasArmar, textosArmar, pasoPara, bandaArmar, alPintarArmar, alPulsarArmar, alEscribirArmar,
   antesDeArmar, entregar, alBorrarPlantilla, alAbrir, alGuardar, avisoPersona, destinoMarca, tarjetaEnviar, tarjetaSinNada, tarjetaRecordatorio, invitacion,
   pieFin, textoFin, textoDejar, textoSinSitio, alPulsarRutina, direccion, vista, inicio,
-} from './entorno.js?v=1b5a8f9b24';
-import { RAIZ } from './raiz.js?v=1b5a8f9b24';
+} from './entorno.js?v=be28442997';
+import { RAIZ } from './raiz.js?v=be28442997';
 
 // The language first (idioma.js): every text below is written in it, from the first screen on. The page's title and
 // Oksigenia's accessibility panel (which redraws itself when its locale changes) follow it.
@@ -189,7 +189,7 @@ async function cargarManifiesto(c = 'a') {
 let moduloFigura = null;
 let pintarRecorrido = () => {};
 async function cargarFigura() {
-  moduloFigura ??= Promise.all([import('./figura.js?v=1b5a8f9b24'), import('./recorrido.js?v=1b5a8f9b24')])
+  moduloFigura ??= Promise.all([import('./figura.js?v=be28442997'), import('./recorrido.js?v=be28442997')])
     .then(([f, rec]) => {
       pintarRecorrido = rec.pintarRecorrido;
       return f;
