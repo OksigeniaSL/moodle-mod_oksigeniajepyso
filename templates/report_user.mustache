@@ -101,18 +101,18 @@
         {{{picture}}}
         <div>
             <h3 class="mod-oksigeniajepyso-student-name">{{fullname}}</h3>
-            <p class="mod-oksigeniajepyso-student-progress">{{progress}}</p>
+            <p class="mod-oksigeniajepyso-student-progress" data-oks-anchor="student.progress">{{progress}}</p>
             {{#hastally}}
             <p class="mod-oksigeniajepyso-tally is-small" aria-hidden="true">{{#tallymarks}}<span class="mod-oksigeniajepyso-mark{{#markdone}} is-done{{/markdone}}"></span>{{/tallymarks}}</p>
             {{/hastally}}
             {{#hasbar}}
             <p class="mod-oksigeniajepyso-bar" data-twentieths="{{twentieths}}" aria-hidden="true"><span></span></p>
             {{/hasbar}}
-            <p class="mod-oksigeniajepyso-quiet">{{limit}}</p>
+            <p class="mod-oksigeniajepyso-quiet" data-oks-anchor="student.limit">{{limit}}</p>
         </div>
     </div>
     {{#hasweeks}}
-    <section class="mod-oksigeniajepyso-weeks">
+    <section class="mod-oksigeniajepyso-weeks" data-oks-anchor="student.weeks">
         <h4 class="mod-oksigeniajepyso-label">{{#str}}weeks, mod_oksigeniajepyso{{/str}}</h4>
         <p class="mod-oksigeniajepyso-quiet">{{weekshelp}}</p>
         <table class="table-reboot mod-oksigeniajepyso-weektable">
@@ -157,7 +157,7 @@
         </table>
     </section>
     {{/hasweeks}}
-    <section class="mod-oksigeniajepyso-days">
+    <section class="mod-oksigeniajepyso-days" data-oks-anchor="student.days">
         <h4 class="mod-oksigeniajepyso-label">{{#str}}whatdone, mod_oksigeniajepyso{{/str}}</h4>
         {{#hasdays}}
         {{#days}}
@@ -171,17 +171,17 @@
                 <li>
                     <p class="mod-oksigeniajepyso-done-name"><strong>{{name}}</strong>{{#side}} · {{side}}{{/side}}</p>
                     {{#hassets}}
-                    <p class="mod-oksigeniajepyso-sets">
+                    <p class="mod-oksigeniajepyso-sets" data-oks-anchor="student.sets">
                         <span class="sr-only visually-hidden">{{done}}</span>
                         <span class="mod-oksigeniajepyso-cells" aria-hidden="true">{{#sets}}<span class="mod-oksigeniajepyso-cell{{#setshort}} is-short{{/setshort}}">{{setcount}}</span>{{/sets}}</span>
                         <span class="mod-oksigeniajepyso-quiet" aria-hidden="true">{{askedeach}}</span>
                     </p>
                     {{/hassets}}
                     {{^hassets}}
-                    <p class="mod-oksigeniajepyso-sets">{{done}}</p>
+                    <p class="mod-oksigeniajepyso-sets" data-oks-anchor="student.sets">{{done}}</p>
                     {{/hassets}}
                     {{#discomfort}}
-                    <p class="mod-oksigeniajepyso-done-discomfort"><span class="mod-oksigeniajepyso-tag{{#discomfortover}} is-strong{{/discomfortover}}">{{discomfort}}</span></p>
+                    <p class="mod-oksigeniajepyso-done-discomfort" data-oks-anchor="student.discomfort"><span class="mod-oksigeniajepyso-tag{{#discomfortover}} is-strong{{/discomfortover}}">{{discomfort}}</span></p>
                     {{/discomfort}}
                     {{#hard}}
                     <p class="mod-oksigeniajepyso-tags"><span class="mod-oksigeniajepyso-tag">{{#str}}hard, mod_oksigeniajepyso{{/str}}</span></p>
@@ -199,7 +199,7 @@
                 {{/exercises}}
             </ul>
             {{#nextmorning}}
-            <p class="mod-oksigeniajepyso-morning"><span class="mod-oksigeniajepyso-tag{{#morningover}} is-strong{{/morningover}}">{{nextmorning}}</span></p>
+            <p class="mod-oksigeniajepyso-morning" data-oks-anchor="student.morning"><span class="mod-oksigeniajepyso-tag{{#morningover}} is-strong{{/morningover}}">{{nextmorning}}</span></p>
             {{/nextmorning}}
         </article>
         {{/days}}

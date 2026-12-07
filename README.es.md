@@ -103,7 +103,8 @@ cierra el reproductor. Probada en Android con la app oficial 5.2.
   **API de privacidad**.
 - **El docente prueba la rutina** como la vería un estudiante, y nada de lo que hace se guarda.
 - **Su propio aspecto**, con cualquier tema, en claro y en oscuro.
-- **Nada sale de tu sitio:** ningún servicio externo ni seguimiento; el reproductor lo sirve el propio Moodle.
+- **Nada sale de tu sitio por sí solo:** ningún seguimiento, y el reproductor lo sirve el propio Moodle. Solo sale una
+  sugerencia que quien las lee decide pasar a Oksigenia, sin el nombre ni el correo de la persona.
 
 ## Los ejercicios
 
@@ -118,10 +119,22 @@ Las páginas de la actividad están en español y en inglés, y el reproductor t
 grabada: sigue el idioma de cada usuario en Moodle, y el estudiante puede cambiarlo dentro del reproductor. Llegarán
 más idiomas.
 
+## Sugerencias y «No entiendo algo»
+
+La página de la actividad, el seguimiento, la ficha de cada estudiante, los ajustes y el constructor llevan el botón
+«Sugerencias», la pieza común de los plugins de Oksigenia: una idea o algo que no funciona, con una captura de la
+pantalla marcada encima, o una pregunta sobre una parte de la pantalla que no queda clara. Cada parte de estas páginas
+tiene su nombre y su propia ayuda, que sale primero cuando alguien la rodea. Lo que no funciona y las preguntas le
+llegan al momento a quien lleva el sitio, en las notificaciones, y las ideas, en un resumen cada día. La página
+`mod/oksigeniajepyso/proposals.php` las reúne, para los administradores del sitio y quien tenga
+`mod/oksigeniajepyso:proposals`, que responden y cierran cada una; a quien propuso le llega cómo acabó. No hace falta
+nada más en el sitio.
+
 ## Requisitos
 
 - Moodle 4.5 a 5.3, con su PHP de siempre.
-- Nada más: ningún servicio externo ni paso de compilación.
+- Nada más: ningún paso de compilación. Conexión HTTPS de salida con Oksigenia solo para las sugerencias que se le
+  pasan.
 
 ## Instalación
 
@@ -135,7 +148,8 @@ más idiomas.
 Las sesiones se guardan en el sitio (`oksigeniajepyso_session`): el día y la hora, lo hecho en cada serie, la molestia,
 las marcas «me ha costado» y «no he podido» y las notas. Están declaradas en la API de privacidad, que las exporta y
 las borra; la copia de seguridad y la restauración las llevan con los datos de usuario, y el reinicio del curso puede
-borrarlas.
+borrarlas. Las sugerencias guardan en el sitio lo que cada persona propuso o preguntó, con la captura de la pantalla; lo
+que se pasa a Oksigenia va sin el nombre ni el correo de la persona. También están declaradas en la API de privacidad.
 
 ## Para quien desarrolla
 
@@ -145,8 +159,13 @@ borrarlas.
 - Sus páginas son `player.php` y `builder.php`. Lee y guarda las sesiones con las funciones externas
   `mod_oksigeniajepyso_get_sessions` y `mod_oksigeniajepyso_save_sessions`.
 - El guion del formulario de la actividad está en `amd/src/form.js`; tras un cambio, `grunt amd`.
+- «Sugerencias» es una copia de Oksigenia Marandu (`proposals.php`, `proposal/`, `classes/local/proposals.php`,
+  `notes.php` y los demás llevan una nota arriba) y no se cambia aquí. La ayuda de cada parte con nombre
+  (`data-oks-anchor`) está en `mod_oksigeniajepyso_oks_ayudas()` de `lib.php`; en el constructor, `builder/suggest.js`
+  pone el botón en su barra de arriba.
 - PHPUnit cubre las rutinas, las sesiones, los servicios web, la finalización, las calificaciones, la privacidad, la
-  copia de seguridad, la página en la app y que el reproductor no sale del sitio.
+  copia de seguridad, la página en la app, que el reproductor no sale del sitio y las sugerencias con la ayuda de cada
+  parte con nombre.
 
 ## Licencia
 

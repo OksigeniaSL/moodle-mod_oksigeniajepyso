@@ -1,0 +1,45 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template mod_oksigeniajepyso/builder_suggest
+
+    «Sugerencias», of the common kit, on the page of the builder, which comes from the app and has none of the theme:
+    the button, which builder/suggest.js puts at the end of the builder's top bar, as the builder's own buttons; the data
+    the sheet reads (its texts, the address of the site and the key of the session); and the scripts and styles, all
+    from the site, as the content policy of the page asks.
+
+    Context variables required for this template:
+    * button - The button, as the kit draws it (HTML)
+    * data - What the sheet reads, as JSON
+    * css - The address of the styles of the button and the sheet on this page
+    * js - The address of the script that places the button
+    * proposaljs - The address of the script of the sheet
+
+    Example context (json):
+    {
+        "button": "<button type=\"button\" class=\"sg-boton\" data-marandu-proposal=\"mod_oksigeniajepyso\"><span>Suggestions</span></button>",
+        "data": "{\"config\": {\"wwwroot\": \"https://example.com\", \"sesskey\": \"abc\"}, \"strings\": []}",
+        "css": "https://example.com/mod/oksigeniajepyso/builder/suggest.css?v=2026120700",
+        "js": "https://example.com/mod/oksigeniajepyso/builder/suggest.js?v=2026120700",
+        "proposaljs": "https://example.com/mod/oksigeniajepyso/proposal/proposal.js?v=2026120700"
+    }
+}}
+<link rel="stylesheet" href="{{css}}">
+<div class="jepyso-sugerencias" id="jepyso-sugerencias">{{{button}}}</div>
+<script type="application/json" id="marandu-proposal">{{{data}}}</script>
+<script src="{{js}}"></script>
+<script src="{{proposaljs}}"></script>

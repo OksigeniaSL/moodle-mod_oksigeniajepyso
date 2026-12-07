@@ -23,11 +23,25 @@
  */
 
 /**
- * Runs the steps from the version installed before. None yet: the tables are still those of install.xml.
+ * Runs the steps from the version installed before.
  *
  * @param int $oldversion The version installed before.
  * @return bool
  */
 function xmldb_oksigeniajepyso_upgrade($oldversion) {
+    global $DB;
+    $dbman = $DB->get_manager();
+
+    if ($oldversion < 2026120700) {
+        // The tables of «Sugerencias» and «No entiendo algo», from the common kit: suggestions, notes and helps.
+        $tables = ['mod_oksigeniajepyso_proposal', 'mod_oksigeniajepyso_note', 'mod_oksigeniajepyso_help'];
+        foreach ($tables as $name) {
+            if (!$dbman->table_exists($name)) {
+                $dbman->install_one_table_from_xmldb_file(__DIR__ . '/install.xml', $name);
+            }
+        }
+        upgrade_mod_savepoint(true, 2026120700, 'oksigeniajepyso');
+    }
+
     return true;
 }

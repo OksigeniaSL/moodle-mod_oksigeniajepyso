@@ -5,4 +5,5 @@
 /.gitattributes export-ignore
 /.gitignore export-ignore
 /.gitleaksignore export-ignore
+/.gitleaks.toml export-ignore
 /provenance export-ignore

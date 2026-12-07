@@ -92,7 +92,7 @@
         <div class="mod-oksigeniajepyso-today-body">
             <p class="mod-oksigeniajepyso-wordmark" aria-hidden="true">jepyso<span>°</span></p>
             {{#progress}}
-            <p class="mod-oksigeniajepyso-progress">{{progress}}</p>
+            <p class="mod-oksigeniajepyso-progress" data-oks-anchor="activity.progress">{{progress}}</p>
             {{#hastally}}
             <p class="mod-oksigeniajepyso-tally" aria-hidden="true">{{#tallymarks}}<span class="mod-oksigeniajepyso-mark{{#markdone}} is-done{{/markdone}}"></span>{{/tallymarks}}</p>
             {{/hastally}}
@@ -104,13 +104,13 @@
             {{/last}}
             {{/progress}}
             <div class="mod-oksigeniajepyso-actions">
-                <a class="btn mod-oksigeniajepyso-button mod-oksigeniajepyso-start" href="{{starturl}}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.5v15l12.5-7.5z"/></svg>{{startlabel}}</a>
+                <a class="btn mod-oksigeniajepyso-button mod-oksigeniajepyso-start" href="{{starturl}}" data-oks-anchor="activity.start"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.5v15l12.5-7.5z"/></svg>{{startlabel}}</a>
                 {{#reporturl}}
-                <a class="btn mod-oksigeniajepyso-button is-secondary" href="{{reporturl}}">{{reportlabel}}</a>
+                <a class="btn mod-oksigeniajepyso-button is-secondary" href="{{reporturl}}" data-oks-anchor="activity.followup">{{reportlabel}}</a>
                 {{/reporturl}}
             </div>
             {{#size}}
-            <p class="mod-oksigeniajepyso-size">{{size}}</p>
+            <p class="mod-oksigeniajepyso-size" data-oks-anchor="activity.size">{{size}}</p>
             {{/size}}
             {{#previewnote}}
             <p class="mod-oksigeniajepyso-previewnote">{{previewnote}}</p>
@@ -119,20 +119,20 @@
     </section>
     {{#routine}}
     <h3 class="mod-oksigeniajepyso-heading">{{#str}}howto, mod_oksigeniajepyso{{/str}}</h3>
-    <dl class="mod-oksigeniajepyso-facts">
+    <dl class="mod-oksigeniajepyso-facts" data-oks-anchor="activity.facts">
         {{#facts}}
         <div class="mod-oksigeniajepyso-fact">
             <dt>{{factlabel}}</dt>
             <dd>{{factfigure}}</dd>
         </div>
         {{/facts}}
-        <div class="mod-oksigeniajepyso-fact mod-oksigeniajepyso-fact-limit">
+        <div class="mod-oksigeniajepyso-fact mod-oksigeniajepyso-fact-limit" data-oks-anchor="activity.limit">
             <dt>{{limitlabel}}</dt>
             <dd>{{limitfigure}} <span class="mod-oksigeniajepyso-scale" data-level="{{limitlevel}}" aria-hidden="true"><span></span></span></dd>
         </div>
     </dl>
     <h3 class="mod-oksigeniajepyso-heading">{{#str}}exercises, mod_oksigeniajepyso{{/str}}</h3>
-    <ol class="mod-oksigeniajepyso-exercises">
+    <ol class="mod-oksigeniajepyso-exercises" data-oks-anchor="activity.exercises">
         {{#exercises}}
         <li class="mod-oksigeniajepyso-exercise">
             <div class="mod-oksigeniajepyso-still">
@@ -144,10 +144,10 @@
                 <h4 class="mod-oksigeniajepyso-exercise-name"><span class="mod-oksigeniajepyso-number" aria-hidden="true">{{number}}</span> {{name}}</h4>
                 <p class="mod-oksigeniajepyso-load">{{load}}</p>
                 {{#tempo}}
-                <p class="mod-oksigeniajepyso-tempo">{{tempo}}</p>
+                <p class="mod-oksigeniajepyso-tempo" data-oks-anchor="activity.tempo">{{tempo}}</p>
                 {{/tempo}}
                 {{#hastags}}
-                <p class="mod-oksigeniajepyso-tags">{{#side}}<span class="mod-oksigeniajepyso-tag">{{side}}</span>{{/side}} {{#band}}<span class="mod-oksigeniajepyso-tag">{{band}}</span>{{/band}}</p>
+                <p class="mod-oksigeniajepyso-tags">{{#side}}<span class="mod-oksigeniajepyso-tag" data-oks-anchor="activity.side">{{side}}</span>{{/side}} {{#band}}<span class="mod-oksigeniajepyso-tag" data-oks-anchor="activity.band">{{band}}</span>{{/band}}</p>
                 {{/hastags}}
                 {{#note}}
                 <p class="mod-oksigeniajepyso-note">{{note}}</p>

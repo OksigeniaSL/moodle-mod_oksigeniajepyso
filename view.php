@@ -25,6 +25,7 @@
 require(__DIR__ . '/../../config.php');
 require_once(__DIR__ . '/lib.php');
 
+use mod_oksigeniajepyso\local\proposals;
 use mod_oksigeniajepyso\local\routine;
 use mod_oksigeniajepyso\output\view_data;
 
@@ -48,6 +49,13 @@ $PAGE->set_url('/mod/oksigeniajepyso/view.php', ['id' => $cm->id]);
 $PAGE->set_title(format_string($jepyso->name));
 $PAGE->set_heading(format_string($course->fullname));
 $PAGE->add_body_class('limitedwidth');
+
+// The button of «Sugerencias», of the common kit, in the row of the heading: an idea, something that does not work,
+// or a part of the page that is not clear.
+$suggest = proposals::button('mod_oksigeniajepyso', get_string('screen:activity', 'mod_oksigeniajepyso'));
+if ($suggest !== '') {
+    $PAGE->add_header_action($suggest);
+}
 
 echo $OUTPUT->header();
 

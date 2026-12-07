@@ -15,7 +15,7 @@
 <p><strong>The exercises</strong></p>
 <p>The plugin comes with twelve exercises for the whole body, in two figures: sit to stand, glute bridge, shoulder external rotation with a band, half squat, heel raises, single-leg balance, knee plank, opposite arm and leg on all fours, cat-camel, clamshell, seated knee extension and knee to chest.</p>
 <p><strong>Privacy</strong></p>
-<p>Covered by the Privacy API (export and deletion), with backup and restore of the sessions and course reset. Everything stays in your Moodle: no external services, no CDN, no tracking.</p>
+<p>Covered by the Privacy API (export and deletion), with backup and restore of the sessions and course reset. Everything stays in your Moodle, with no CDN and no tracking; only a suggestion that whoever reads them chooses to pass to Oksigenia goes out, without the name or the email of the person.</p>
 <p><strong>Languages</strong></p>
 <p>The pages of the activity in English and Spanish, other languages through AMOS. The player, its exercises and its recorded voice in English and Spanish, following each user's language in Moodle.</p>
 <p><strong>Requirements</strong></p>

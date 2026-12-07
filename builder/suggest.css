@@ -1,0 +1,64 @@
+/**
+ * This file is part of Moodle - https://moodle.org/
+ *
+ * Moodle is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * Moodle is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+ */
+
+/* «Sugerencias», of the common kit, on the page of the builder, which has none of the theme. The sheet reads the colours
+   of the theme, so here they are the builder's own, light or dark: graphite on plaster, with its lines. */
+:root {
+    --bs-body-bg: var(--superficie);
+    --bs-body-color: var(--tinta);
+    --bs-secondary-color: var(--tinta-suave);
+    --bs-border-color: var(--linea);
+    --bs-tertiary-bg: var(--superficie-2);
+    --bs-primary: var(--acento);
+}
+
+html .sg-boton,
+html .sg-capa,
+html .sg-recibe,
+html .sg-avisos,
+html .sg-captura,
+html .sg-notas {
+    --sg-accent-ink: var(--acento-tinta);
+}
+
+/* In the top bar of the builder, as its own buttons: square corners and a line in graphite. */
+.barra-app .sg-boton {
+    flex: none;
+    height: 40px;
+    margin-right: 0;
+    border-color: var(--linea-control);
+    border-radius: var(--radio);
+    background: transparent;
+    color: var(--tinta);
+    font-family: var(--letra);
+}
+
+.barra-app .sg-boton:hover {
+    background: var(--superficie);
+}
+
+/* Until the builder draws its bar, or on a view without one: in the top right corner. */
+.jepyso-sugerencias {
+    position: fixed;
+    top: 8px;
+    right: 12px;
+    z-index: 13;
+}
+
+.jepyso-sugerencias[hidden] {
+    display: none;
+}

@@ -15,7 +15,8 @@
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
 /**
- * Library of functions of mod_oksigeniajepyso: the activity, its grades and its course reset.
+ * Library of functions of mod_oksigeniajepyso: the activity, its grades and its course reset, and what «Sugerencias»
+ * of the common kit needs: the picture of each suggestion and the help of each named piece of the pages.
  *
  * @package    mod_oksigeniajepyso
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
@@ -372,4 +373,95 @@ function oksigeniajepyso_extend_settings_navigation(settings_navigation $setting
             'oksigeniajepysoreport'
         );
     }
+}
+
+/**
+ * Serves the picture of a suggestion, only to whoever reads them.
+ *
+ * @param stdClass $course The course.
+ * @param stdClass|null $cm The course module.
+ * @param context $context The context.
+ * @param string $filearea The file area.
+ * @param array $args The id of the suggestion and the name of the file.
+ * @param bool $forcedownload Whether to force the download.
+ * @param array $options More options for send_stored_file().
+ * @return bool False when the file is not served.
+ */
+function mod_oksigeniajepyso_pluginfile(
+    $course,
+    $cm,
+    $context,
+    $filearea,
+    $args,
+    $forcedownload,
+    array $options = []
+) {
+    global $USER;
+    $proposals = \mod_oksigeniajepyso\local\proposals::class;
+    if ($context->contextlevel != CONTEXT_SYSTEM || $filearea !== $proposals::AREA) {
+        return false;
+    }
+    require_login();
+    if (!$proposals::can_read_id((int)$USER->id, (int)$args[0])) {
+        return false;
+    }
+    $itemid = (int)array_shift($args);
+    $file = get_file_storage()->get_file(
+        $context->id,
+        'mod_oksigeniajepyso',
+        $filearea,
+        $itemid,
+        '/',
+        array_pop($args)
+    );
+    if (!$file || $file->is_directory()) {
+        return false;
+    }
+    send_stored_file($file, 0, 0, $forcedownload, ['cacheability' => 'private'] + $options);
+}
+
+/**
+ * The help of each piece with a name (its data-oks-anchor) on the pages of the activity, for «No entiendo algo» of the
+ * common kit: whoever rounds a piece they do not understand gets this first. The title is the words the piece shows,
+ * or what it is when it shows none; the text says what it does, in plain words.
+ *
+ * @param string $ambito The part of the site of the page: the activity does not split the site, so it is not used.
+ * @return array[] The name of the piece => titulo and cadena.
+ */
+function mod_oksigeniajepyso_oks_ayudas(string $ambito = ''): array {
+    $component = 'mod_oksigeniajepyso';
+    // The title of each piece: a string the page already shows, or one of its own (helptitle:<piece>).
+    $titles = [
+        'activity.progress' => null,
+        'activity.start' => null,
+        'activity.followup' => 'followup',
+        'activity.size' => null,
+        'activity.facts' => 'howto',
+        'activity.limit' => 'factlimit',
+        'activity.exercises' => 'exercises',
+        'activity.tempo' => null,
+        'activity.side' => null,
+        'activity.band' => null,
+        'followup.students' => null,
+        'followup.sessions' => 'sessionsdone',
+        'followup.last' => 'lastsessionheader',
+        'followup.tolookat' => 'tolookat',
+        'student.progress' => null,
+        'student.limit' => 'factlimit',
+        'student.weeks' => 'weeks',
+        'student.days' => 'whatdone',
+        'student.sets' => null,
+        'student.discomfort' => null,
+        'student.morning' => 'onwaking',
+        'settings.build' => 'buildroutine',
+        'settings.preview' => 'routinepreview',
+    ];
+    $helps = [];
+    foreach ($titles as $piece => $title) {
+        $helps[$piece] = [
+            'titulo' => get_string($title ?? 'helptitle:' . $piece, $component),
+            'cadena' => 'help:' . $piece,
+        ];
+    }
+    return $helps;
 }

@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.2.2 (2026-12-07)
+
+- “Suggestions”, the common piece of the Oksigenia plugins, on the page of the activity, the follow-up, the file of each
+  student, the settings and the builder: an idea or something that does not work, with a picture of the screen marked
+  on top, or “I don't understand something”, which rounds a part of the screen and shows its help first. Each part of
+  these pages has a name and its own help, in English and Spanish. What does not work and the questions reach whoever
+  looks after the site at once, in the notifications, and the ideas in a summary each day; the page `proposals.php`
+  gathers them, to answer and close each one, and the person who proposed hears how it ended. Nothing else is needed on
+  the site.
+- On the builder, the button goes in its top bar, and the sheet takes the builder's light or dark.
+- The privacy provider declares, exports and deletes the suggestions, the notes and the questions of each person, and
+  what can be passed to Oksigenia, never with the name or the email of the person.
+
 ## 0.2.1 (2026-11-29)
 
 - Two sessions of the same day never share their minute. A session noted in the same minute as another used to take

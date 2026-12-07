@@ -26,8 +26,10 @@ use core_privacy\local\request\userlist;
 use core_privacy\local\request\writer;
 
 /**
- * The personal data of mod_oksigeniajepyso: the sessions each student keeps. Nothing leaves the site: the player is
- * served by the site and saves through its web services.
+ * The personal data of mod_oksigeniajepyso: the sessions each student keeps, in each activity; and, in the system
+ * context, the suggestions people made, pinned or asked on its pages («Sugerencias», of the common kit). The player is
+ * served by the site and saves through its web services; the only thing that can leave the site is a suggestion that
+ * whoever reads them passes to Oksigenia, without the name or the mail of the person.
  *
  * @package    mod_oksigeniajepyso
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
@@ -58,11 +60,12 @@ class provider implements
             'timecreated' => $prefix . ':timecreated',
             'timemodified' => $prefix . ':timemodified',
         ], $prefix);
+        suggestions::metadata($collection);
         return $collection;
     }
 
     /**
-     * The activities where a user keeps sessions.
+     * The activities where a user keeps sessions, and the system if they made, pinned or asked a suggestion.
      *
      * @param int $userid The user.
      * @return contextlist
@@ -78,16 +81,23 @@ class provider implements
               WHERE s.userid = :userid",
             ['contextlevel' => CONTEXT_MODULE, 'modname' => 'oksigeniajepyso', 'userid' => $userid]
         );
+        if (suggestions::has_data($userid)) {
+            $contextlist->add_system_context();
+        }
         return $contextlist;
     }
 
     /**
-     * The users who keep sessions in an activity.
+     * The users who keep sessions in an activity, or who made, pinned or asked a suggestion, for the system.
      *
      * @param userlist $userlist The list to add to.
      */
     public static function get_users_in_context(userlist $userlist) {
         $context = $userlist->get_context();
+        if ($context instanceof \context_system) {
+            suggestions::add_users($userlist);
+            return;
+        }
         if (!$context instanceof \context_module) {
             return;
         }
@@ -103,14 +113,18 @@ class provider implements
     }
 
     /**
-     * Exports the sessions of a user, one activity at a time.
+     * Exports the sessions of a user, one activity at a time, and their suggestions.
      *
-     * @param approved_contextlist $contextlist The activities.
+     * @param approved_contextlist $contextlist The activities, and the system.
      */
     public static function export_user_data(approved_contextlist $contextlist) {
         global $DB;
         $user = $contextlist->get_user();
         foreach ($contextlist->get_contexts() as $context) {
+            if ($context instanceof \context_system) {
+                suggestions::export((int) $user->id);
+                continue;
+            }
             $jepysoid = self::instance_of($context);
             if (!$jepysoid) {
                 continue;
@@ -146,12 +160,16 @@ class provider implements
     }
 
     /**
-     * Deletes the sessions of everyone in an activity.
+     * Deletes the sessions of everyone in an activity; for the system, every suggestion.
      *
-     * @param \context $context The activity.
+     * @param \context $context The activity, or the system.
      */
     public static function delete_data_for_all_users_in_context(\context $context) {
         global $DB;
+        if ($context instanceof \context_system) {
+            suggestions::delete_all();
+            return;
+        }
         $jepysoid = self::instance_of($context);
         if ($jepysoid) {
             $DB->delete_records(self::TABLE, ['jepysoid' => $jepysoid]);
@@ -159,14 +177,18 @@ class provider implements
     }
 
     /**
-     * Deletes the sessions of a user in some activities.
+     * Deletes the sessions of a user in some activities, and, with the system, what is theirs of the suggestions.
      *
-     * @param approved_contextlist $contextlist The activities and the user.
+     * @param approved_contextlist $contextlist The activities, or the system, and the user.
      */
     public static function delete_data_for_user(approved_contextlist $contextlist) {
         global $DB;
         $userid = $contextlist->get_user()->id;
         foreach ($contextlist->get_contexts() as $context) {
+            if ($context instanceof \context_system) {
+                suggestions::delete_users([(int) $userid]);
+                continue;
+            }
             $jepysoid = self::instance_of($context);
             if ($jepysoid) {
                 $DB->delete_records(self::TABLE, ['jepysoid' => $jepysoid, 'userid' => $userid]);
@@ -175,12 +197,16 @@ class provider implements
     }
 
     /**
-     * Deletes the sessions of some users in an activity.
+     * Deletes the sessions of some users in an activity, or, in the system, what is theirs of the suggestions.
      *
-     * @param approved_userlist $userlist The activity and the users.
+     * @param approved_userlist $userlist The activity, or the system, and the users.
      */
     public static function delete_data_for_users(approved_userlist $userlist) {
         global $DB;
+        if ($userlist->get_context() instanceof \context_system) {
+            suggestions::delete_users(array_map('intval', $userlist->get_userids()));
+            return;
+        }
         $jepysoid = self::instance_of($userlist->get_context());
         $userids = $userlist->get_userids();
         if (!$jepysoid || !$userids) {

@@ -19,6 +19,7 @@ namespace mod_oksigeniajepyso\output;
 use core\output\renderable;
 use core\output\renderer_base;
 use core\output\templatable;
+use mod_oksigeniajepyso\local\proposals;
 use mod_oksigeniajepyso\local\routine;
 
 /**
@@ -109,12 +110,43 @@ class player_page implements renderable, templatable {
     }
 
     /**
+     * «Sugerencias», of the common kit, for the page of the builder: its button, the data its sheet reads and its
+     * scripts, to go at the end of the page.
+     *
+     * @param renderer_base $output The renderer.
+     * @return string Its HTML; empty for an account that may not propose.
+     */
+    public static function suggestions(renderer_base $output): string {
+        $component = 'mod_oksigeniajepyso';
+        $assets = proposals::assets();
+        if (!$assets) {
+            return '';
+        }
+        $version = ['v' => (string) get_config($component, 'version')];
+        return $output->render_from_template('mod_oksigeniajepyso/builder_suggest', [
+            'button' => proposals::button($component, get_string('builder', $component)),
+            'data' => $assets['data'],
+            'css' => (new \moodle_url('/mod/oksigeniajepyso/builder/suggest.css', $version))->out(false),
+            'js' => (new \moodle_url('/mod/oksigeniajepyso/builder/suggest.js', $version))->out(false),
+            'proposaljs' => $assets['js'],
+        ]);
+    }
+
+    /**
      * Sends the page. Its address is not kept by the browser: it carries the session of who asked for it.
+     *
+     * The builder gets «Sugerencias» at the end of its body: the page comes from the app and is not changed for it.
      */
     public function show(): void {
         global $PAGE;
         $output = $PAGE->get_renderer('core');
+        $html = $output->render_from_template('mod_oksigeniajepyso/player', $this->export_for_template($output));
+        $suggest = $this->cm ? '' : self::suggestions($output);
+        $end = strrpos($html, '</body>');
+        if ($suggest !== '' && $end !== false) {
+            $html = substr_replace($html, $suggest . "\n", $end, 0);
+        }
         send_headers('text/html; charset=utf-8', false);
-        echo $output->render_from_template('mod_oksigeniajepyso/player', $this->export_for_template($output));
+        echo $html;
     }
 }

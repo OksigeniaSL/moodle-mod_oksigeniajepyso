@@ -25,6 +25,7 @@
 require(__DIR__ . '/../../config.php');
 require_once(__DIR__ . '/lib.php');
 
+use mod_oksigeniajepyso\local\proposals;
 use mod_oksigeniajepyso\output\report_data;
 
 $id = required_param('id', PARAM_INT);
@@ -54,6 +55,11 @@ if ($userid) {
     }
     $PAGE->navbar->add(get_string('followup', 'mod_oksigeniajepyso'), $url);
     $PAGE->navbar->add(fullname($student));
+    // The button of «Sugerencias», of the common kit, in the row of the heading; the screen, without the student.
+    $suggest = proposals::button('mod_oksigeniajepyso', get_string('screen:student', 'mod_oksigeniajepyso'));
+    if ($suggest !== '') {
+        $PAGE->add_header_action($suggest);
+    }
     echo $OUTPUT->header();
     // The name of the student heads the file, with their picture, in the template.
     echo $OUTPUT->render_from_template('mod_oksigeniajepyso/report_user', report_data::student($jepyso, $cm, $student));
@@ -61,6 +67,11 @@ if ($userid) {
     exit;
 }
 
+// The button of «Sugerencias», of the common kit, in the row of the heading.
+$suggest = proposals::button('mod_oksigeniajepyso', get_string('followup', 'mod_oksigeniajepyso'));
+if ($suggest !== '') {
+    $PAGE->add_header_action($suggest);
+}
 // The node of the follow-up in the navigation of the activity already puts it in the breadcrumb.
 echo $OUTPUT->header();
 echo $OUTPUT->heading(get_string('followup', 'mod_oksigeniajepyso'), 3);

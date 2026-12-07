@@ -102,7 +102,8 @@ player closes. Tried on Android with the official app 5.2.
 - **Groups**, separate and visible; **backup and restore** with the sessions; **course reset**; **Privacy API**.
 - **Teachers try the routine** as a student would, and nothing they do is saved.
 - **Its own look** with any theme, in light and in dark.
-- **Nothing leaves your site:** no external service and no tracking; the player is served by Moodle itself.
+- **Nothing leaves your site on its own:** no tracking, and the player is served by Moodle itself. Only a suggestion
+  that whoever reads them chooses to pass to Oksigenia goes out, without the name or the email of the person.
 
 ## The exercises
 
@@ -116,10 +117,21 @@ site does not have, the teacher sees which.
 The pages of the activity are in English and Spanish. The player, its exercises and its recorded voice too: it follows
 each user's language in Moodle, and the student can switch it inside the player. Other languages will follow.
 
+## Suggestions and “I don't understand something”
+
+The page of the activity, the follow-up, the file of each student, the settings and the builder carry the button
+“Suggestions”, the common piece of the Oksigenia plugins: an idea or something that does not work, with a picture of the
+screen marked on top, or a question about a part of the screen that is not clear. Each part of these pages has a name
+and its own help, which shows first when someone rounds it. What does not work and the questions reach whoever looks
+after the site at once, in the notifications, and the ideas in a summary each day. The page
+`mod/oksigeniajepyso/proposals.php` gathers them, for the site administrators and whoever has
+`mod/oksigeniajepyso:proposals`, to answer and close each one; the person who proposed hears how it ended. It needs
+nothing else on the site.
+
 ## Requirements
 
 - Moodle 4.5 to 5.3, with its usual PHP.
-- Nothing else: no external service and no build step.
+- Nothing else: no build step. Outbound HTTPS to Oksigenia only for the suggestions passed to it.
 
 ## Install
 
@@ -133,6 +145,8 @@ each user's language in Moodle, and the student can switch it inside the player.
 The sessions are kept in the site (`oksigeniajepyso_session`): the day and time, what was done in each set, the
 discomfort, the marks “found it hard” and “could not do it”, and the notes. They are declared in the Privacy API,
 exported and deleted with it; backup and restore include them with user data, and the course reset can delete them.
+The suggestions keep, in the site, what each person proposed or asked, with the picture of the screen; what is passed
+to Oksigenia goes without the name or the email of the person. They are declared in the Privacy API too.
 
 ## For developers
 
@@ -141,8 +155,12 @@ exported and deleted with it; backup and restore include them with user data, an
 - `player.php` and `builder.php` are its pages. It reads and saves the sessions through the external functions
   `mod_oksigeniajepyso_get_sessions` and `mod_oksigeniajepyso_save_sessions`.
 - The script of the activity form is in `amd/src/form.js`; after a change, `grunt amd`.
+- “Suggestions” is copied from Oksigenia Marandu (`proposals.php`, `proposal/`, `classes/local/proposals.php`,
+  `notes.php` and the rest carry a note on top) and is not edited here. The help of each named part (`data-oks-anchor`)
+  is in `mod_oksigeniajepyso_oks_ayudas()` of `lib.php`; on the builder, `builder/suggest.js` puts the button in its top
+  bar.
 - PHPUnit covers routines, sessions, web services, completion, grades, privacy, backup, the page in the app, and that
-  the player stays in the site.
+  the player stays in the site, and the suggestions with the help of each named part.
 
 ## Licence
 

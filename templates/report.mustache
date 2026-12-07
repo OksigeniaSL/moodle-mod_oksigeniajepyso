@@ -50,27 +50,27 @@
 }}
 <div class="mod-oksigeniajepyso-followup">
 {{#hasstudents}}
-    <table class="table-reboot mod-oksigeniajepyso-report">
+    <table class="table-reboot mod-oksigeniajepyso-report" data-oks-anchor="followup.students">
         <thead>
             <tr>
                 <th scope="col">{{#str}}student, mod_oksigeniajepyso{{/str}}</th>
-                <th scope="col">{{#str}}sessionsdone, mod_oksigeniajepyso{{/str}}</th>
-                <th scope="col">{{#str}}lastsessionheader, mod_oksigeniajepyso{{/str}}</th>
-                <th scope="col">{{#str}}tolookat, mod_oksigeniajepyso{{/str}}</th>
+                <th scope="col" data-oks-anchor="followup.sessions">{{#str}}sessionsdone, mod_oksigeniajepyso{{/str}}</th>
+                <th scope="col" data-oks-anchor="followup.last">{{#str}}lastsessionheader, mod_oksigeniajepyso{{/str}}</th>
+                <th scope="col" data-oks-anchor="followup.tolookat">{{#str}}tolookat, mod_oksigeniajepyso{{/str}}</th>
             </tr>
         </thead>
         <tbody>
             {{#students}}
             <tr class="{{#hasflagged}}is-flagged{{/hasflagged}}">
                 <th scope="row"><span class="mod-oksigeniajepyso-who">{{{picture}}}<a href="{{url}}">{{fullname}}</a></span></th>
-                <td data-label="{{#str}}sessionsdone, mod_oksigeniajepyso{{/str}}">
+                <td data-label="{{#str}}sessionsdone, mod_oksigeniajepyso{{/str}}" data-oks-anchor="followup.sessions">
                     <span class="mod-oksigeniajepyso-count">{{sessions}}</span>
                     {{#hastarget}}
                     <span class="mod-oksigeniajepyso-bar is-small" data-twentieths="{{twentieths}}" aria-hidden="true"><span></span></span>
                     {{/hastarget}}
                 </td>
-                <td class="mod-oksigeniajepyso-when{{#nosessions}} mod-oksigeniajepyso-quiet{{/nosessions}}" data-label="{{#str}}lastsessionheader, mod_oksigeniajepyso{{/str}}">{{last}}</td>
-                <td data-label="{{#str}}tolookat, mod_oksigeniajepyso{{/str}}">
+                <td class="mod-oksigeniajepyso-when{{#nosessions}} mod-oksigeniajepyso-quiet{{/nosessions}}" data-label="{{#str}}lastsessionheader, mod_oksigeniajepyso{{/str}}" data-oks-anchor="followup.last">{{last}}</td>
+                <td data-label="{{#str}}tolookat, mod_oksigeniajepyso{{/str}}" data-oks-anchor="followup.tolookat">
                     {{#hasalerts}}
                     <ul class="mod-oksigeniajepyso-alerts">
                         {{#alerts}}

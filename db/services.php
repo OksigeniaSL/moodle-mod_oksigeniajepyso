@@ -15,7 +15,8 @@
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
 /**
- * Web services of mod_oksigeniajepyso: what the player calls, in the browser and in the Moodle app.
+ * Web services of mod_oksigeniajepyso: what the player calls, in the browser and in the Moodle app, and those of
+ * «Sugerencias», from the common kit.
  *
  * @package    mod_oksigeniajepyso
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
@@ -40,5 +41,21 @@ $functions = [
         'ajax' => true,
         'capabilities' => 'mod/oksigeniajepyso:view',
         'services' => [MOODLE_OFFICIAL_MOBILE_SERVICE],
+    ],
+    'mod_oksigeniajepyso_proposal_send' => [
+        'classname' => \mod_oksigeniajepyso\external\proposal_send::class,
+        'description' => 'A proposal of improvement of a tool, with the picture of its screen.',
+        'type' => 'write',
+        'capabilities' => 'mod/oksigeniajepyso:propose',
+        'ajax' => true,
+        'loginrequired' => true,
+    ],
+    'mod_oksigeniajepyso_notes' => [
+        'classname' => \mod_oksigeniajepyso\external\notes::class,
+        'description' => '«No entiendo algo»: the notes on the pieces of a page, the help of a piece, and pinning notes.',
+        'type' => 'write',
+        'capabilities' => 'mod/oksigeniajepyso:propose',
+        'ajax' => true,
+        'loginrequired' => true,
     ],
 ];

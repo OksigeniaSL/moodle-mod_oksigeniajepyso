@@ -72,6 +72,16 @@ class mod_oksigeniajepyso_mod_form extends moodleform_mod {
 
         $PAGE->requires->js_call_amd('mod_oksigeniajepyso/form', 'init');
 
+        // The button of «Sugerencias», of the common kit, in the row of the heading of the settings page, and nowhere
+        // else the form is built.
+        if ($PAGE->has_set_url() && $PAGE->url->compare(new moodle_url('/course/modedit.php'), URL_MATCH_BASE)) {
+            $screen = get_string('screen:settings', 'mod_oksigeniajepyso');
+            $suggest = \mod_oksigeniajepyso\local\proposals::button('mod_oksigeniajepyso', $screen);
+            if ($suggest !== '') {
+                $PAGE->add_header_action($suggest);
+            }
+        }
+
         $this->standard_grading_coursemodule_elements();
         $this->standard_coursemodule_elements();
         $this->add_action_buttons();

@@ -93,12 +93,17 @@ final class provider_test extends \core_privacy\tests\provider_testcase {
     }
 
     /**
-     * What is kept is declared.
+     * What is kept is declared: the sessions, and the suggestions with what can be passed to Oksigenia.
      */
     public function test_get_metadata(): void {
         $items = provider::get_metadata(new collection('mod_oksigeniajepyso'))->get_collection();
-        $this->assertCount(1, $items);
-        $this->assertSame('oksigeniajepyso_session', reset($items)->get_name());
+        $this->assertSame([
+            'oksigeniajepyso_session',
+            'mod_oksigeniajepyso_proposal',
+            'mod_oksigeniajepyso_note',
+            'mod_oksigeniajepyso_help',
+            'proposalreceiver',
+        ], array_map(fn($item) => $item->get_name(), array_values($items)));
     }
 
     /**

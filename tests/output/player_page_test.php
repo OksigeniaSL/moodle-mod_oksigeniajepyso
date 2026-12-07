@@ -101,6 +101,10 @@ final class player_page_test extends \advanced_testcase {
         $html = ob_get_clean();
         $this->assertStringStartsWith('<!DOCTYPE html>', trim($html));
         $this->assertStringContainsString('data-cm="" data-rutina="" data-sesskey=""', $html);
+        // The button of «Sugerencias», of the common kit, at the end of its body, after the app.
+        $this->assertStringContainsString('<div class="jepyso-sugerencias" id="jepyso-sugerencias"><button', $html);
+        $this->assertGreaterThan(strpos($html, 'app.js'), strpos($html, 'id="marandu-proposal"'));
+        $this->assertStringEndsWith('</body>' . "\n" . '</html>', trim($html));
     }
 
     /**
